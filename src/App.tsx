@@ -9,6 +9,7 @@ import Camera from './components/Camera'
 import Music from './components/Music'
 import { Board, Calendar, Tray } from './components/Extras'
 import { Modal, Piece } from './components/ui'
+import { Defs, Butterfly } from './components/art'
 
 export default function App() {
   const phone = window.matchMedia('(max-width: 820px) and (pointer: coarse)').matches
@@ -27,6 +28,7 @@ export default function App() {
 
   return (
     <>
+      <Defs />
       {stage === 'phone' && <Phone next={() => { sfx('pop'); setStage('lock') }} />}
       {stage === 'lock' && <Lock done={() => setStage('desk')} />}
       {stage === 'desk' && <Desk onOpen={setOpen} />}
@@ -87,8 +89,8 @@ function Lock({ done }: { done: () => void }) {
   })
   return (
     <div className="screen">
-      <motion.div className="card" key={bad} animate={bad ? { x: [0, -14, 14, -8, 8, 0] } : {}}>
-        <motion.div className="big" animate={{ rotate: [-6, 6, -6] }} transition={{ repeat: Infinity, duration: 3 }}>🔐</motion.div>
+      <motion.div className="card lockcard" key={bad} animate={bad ? { x: [0, -14, 14, -8, 8, 0] } : {}}>
+        <div className="porthole lockhole"><img src="art/day.webp" alt="" /><motion.svg viewBox="-52 -42 104 80" className="cut" animate={{ y: [-5, 5, -5] }} transition={{ repeat: Infinity, duration: 3 }}><Butterfly /></motion.svg></div>
         <h2>Buku rahasia untuk {config.nama}</h2>
         <p>{config.petunjukPassword}</p>
         <div className="dots">{Array.from({ length: len }, (_, i) => <span key={i} className={i < code.length ? 'on' : ''} />)}</div>
